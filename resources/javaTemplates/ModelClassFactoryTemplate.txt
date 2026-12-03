@@ -22,6 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Objects;
+import java.util.TimeZone;
 
 import javax.annotation.Nullable;
 
@@ -116,6 +117,7 @@ public class SpdxModelClassFactoryV3 {
 		Objects.requireNonNull(modelStore, "Model store can not be null");
 		Objects.requireNonNull(createdByUri, "The Agent object URI most not be null");
 		DateFormat format = new SimpleDateFormat(SpdxConstantsV3.SPDX_DATE_FORMAT);
+		format.setTimeZone(TimeZone.getTimeZone("UTC"));
 		String now = format.format(new Date());
 		CreationInfo retval = new CreationInfo.CreationInfoBuilder(modelStore, modelStore.getNextId(IdType.Anonymous), copyManager)
 				.setCreated(now)
